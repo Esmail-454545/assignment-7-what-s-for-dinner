@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What's For Dinner</title>
+    <link rel="stylesheet" href="./css/all.min.css">
+    <link rel="stylesheet" href="./css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar bg-white border-bottom">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <div class="d-flex align-items-center">
+
+                <div class="logo-circle rounded-circle d-flex justify-content-center align-items-center me-2">
+                    <i class="fa-solid fa-utensils text-white"></i>
+                </div>
+
+                <div>
+                    <h5 class="mb-0 fw-bold">What's For Dinner</h5>
+                    <small class="text-muted">Your daily meal inspiration</small>
+                </div>
+
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+
+                <i class="fa-solid fa-bookmark nav-icon"></i>
+                <i class="fa-solid fa-clock-rotate-left nav-icon"></i>
+                <i class="fa-solid fa-gear nav-icon"></i>
+
+                <img src="./Image/avatar-2.jpg" alt="Profile"
+                    class="rounded-circle border border-warning border-2 nav-icon"
+                    width="40" height="40">
+
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- Recipe Section -->
+    <section class="container py-4">
+
+        <div class="card recipe-card mx-auto shadow">
+
+            <div class="row g-0">
+
+                <!-- Left Side: Image -->
+                <div class="col-md-5">
+
+                    <div class="position-relative h-100">
+
+                        <img src="" class="w-100 recipe-image"
+                            id="mealImage" alt="Meal">
+
+                        <!-- Rating -->
+                        <div class="position-absolute top-0 start-0 m-3">
+
+                            <div class="rating-box">
+
+                                <i class="fa-solid fa-star text-warning"></i>
+                                <strong id="rating"></strong>
+                                <small id="reviews"></small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Meal Information -->
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3">
+
+                            <div class="bg-white rounded p-3 d-flex justify-content-around text-center">
+
+                                <div>
+                                    <i class="fa-solid fa-clock text-warning"></i>
+                                    <p class="mb-0">Prep Time</p>
+                                    <strong id="prepTime"></strong>
+                                </div>
+
+                                <div>
+                                    <i class="fa-solid fa-fire text-danger"></i>
+                                    <p class="mb-0">Cook Time</p>
+                                    <strong id="cookTime"></strong>
+                                </div>
+
+                                <div>
+                                    <i class="fa-solid fa-users text-primary"></i>
+                                    <p class="mb-0">Servings</p>
+                                    <strong id="servings"></strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Right Side: Recipe Details -->
+                <div class="col-md-7">
+
+                    <div class="card-body">
+
+                        <!-- Recipe Header -->
+                        <div class="d-flex justify-content-between align-items-start">
+
+                            <div>
+
+                                <div class="mb-2">
+
+                                    <span class="badge bg-success-subtle text-success" id="difficulty"></span>
+
+                                    <span class="badge bg-primary-subtle text-primary" id="category"></span>
+
+                                </div>
+
+                                <h2 class="fw-bold" id="mealName"></h2>
+
+                                <p class="text-muted" id="mealDesc"></p>
+
+                            </div>
+
+                            <div class="d-flex gap-2">
+
+                                <button class="btn recipe-icon">
+                                    <i class="fa-solid fa-bookmark"></i>
+                                </button>
+
+                                <button class="btn recipe-icon">
+                                    <i class="fa-solid fa-share-nodes"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Preparation Time Alert -->
+                        <div id="mealAlert" class="alert alert-danger d-none">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            <strong>Extended Preparation Time</strong>
+
+                            <p class="mb-0" id="alertMessage"></p>
+
+                        </div>
+
+
+                        <!-- Recipe Tabs -->
+                        <ul class="nav nav-tabs mt-4">
+
+                            <li class="nav-item">
+
+                                <button class="nav-link active" data-bs-toggle="tab"
+                                    data-bs-target="#ingredients">
+
+                                    <i class="fa-solid fa-list-check"></i>
+                                    Ingredients
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button class="nav-link" data-bs-toggle="tab"
+                                    data-bs-target="#instructions">
+
+                                    <i class="fa-solid fa-book-open"></i>
+                                    Instructions
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button class="nav-link" data-bs-toggle="tab"
+                                    data-bs-target="#nutrition">
+
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                    Nutrition
+
+                                </button>
+
+                            </li>
+
+                            <li class="nav-item">
+
+                                <button class="nav-link" data-bs-toggle="tab"
+                                    data-bs-target="#tips">
+
+                                    <i class="fa-solid fa-lightbulb"></i>
+                                    Chef's Tips
+
+                                </button>
+
+                            </li>
+
+                        </ul>
+
+
+                        <!-- Tabs Content -->
+                        <div class="tab-content p-3">
+
+                            <div class="tab-pane fade show active" id="ingredients">
+
+                                <ul id="ingredientsList"></ul>
+
+                            </div>
+
+
+                            <div class="tab-pane fade" id="instructions">
+
+                                <ol id="instructionsList"></ol>
+
+                            </div>
+
+
+                            <div class="tab-pane fade" id="nutrition">
+
+                                <p id="nutritionInfo"></p>
+
+                            </div>
+
+
+                            <div class="tab-pane fade" id="tips">
+
+                                <ul id="mealTips"></ul>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Try Another Recipe -->
+                        <div class="mt-4">
+
+                            <button class="btn btn-warning" onclick="getRandomRecipe()">
+
+                                <i class="fa-solid fa-rotate me-1"></i>
+                                Try Another Recipe
+
+                            </button>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script src="./js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+
+</body>
+
+</html>

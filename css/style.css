@@ -1,0 +1,94 @@
+body {
+    background-color: #fffaf0;
+}
+
+
+/* Navbar */
+.logo-circle {
+    width: 45px;
+    height: 45px;
+    background-color: #ff5722;
+}
+
+.nav-icon {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-icon:hover {
+    color: #ff5722;
+}
+
+
+/* Recipe Card */
+.recipe-card {
+    max-width: 990px;
+    min-height: 605px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.recipe-image {
+    width: 100%;
+    height: 605px;
+    object-fit: cover;
+}
+
+.recipe-card .card-body {
+    padding: 32px !important;
+}
+
+
+/* Recipe Icons */
+.recipe-icon {
+    background-color: #fff0db;
+    color: #ff5722;
+    width: 45px;
+    height: 45px;
+}
+
+.recipe-icon:hover {
+    background-color: #ffe2bd;
+    color: #ff5722;
+}
+
+
+/* Rating */
+.rating-box {
+    background-color: white;
+    padding: 10px 15px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+}
+
+
+/* Tabs */
+.nav-tabs {
+    flex-wrap: nowrap;
+}
+
+.nav-tabs .nav-item {
+    flex: 1;
+}
+
+.nav-tabs .nav-link {
+    width: 100%;
+    white-space: nowrap;
+    color: #64748b;
+    border: none;
+    padding: 12px 5px;
+    font-size: 14px;
+}
+
+.nav-tabs .nav-link.active {
+    color: #ff5722;
+    border-bottom: 2px solid #ff5722;
+    background-color: transparent;
+}
+
+.nav-tabs .nav-link i {
+    margin-right: 5px;
+}
